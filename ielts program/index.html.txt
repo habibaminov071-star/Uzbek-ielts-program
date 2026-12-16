@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UzIELTS Pro — Jonli Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+    body {
+      font-family: "Inter", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#0F172A] dark:bg-[#090F1D] dark:text-slate-100 transition-colors min-h-screen">
+  <div class="min-h-screen flex">
+    <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A]">
+      <div class="h-16 flex items-center gap-2.5 px-6 border-b border-slate-200 dark:border-slate-800">
+        <div class="h-9 w-9 rounded-xl bg-[#2563EB] flex items-center justify-center text-white font-bold shadow-sm">U</div>
+        <div>
+          <span class="font-bold text-base tracking-tight block leading-none">UzIELTS Pro</span>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">O‘zbekcha LMS Platforma</span>
+        </div>
+      </div>
+
+      <nav id="desktop-nav" class="flex-1 p-4 space-y-1.5"></nav>
+
+      <div class="p-4 m-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+        <div class="flex items-center justify-between text-xs font-semibold mb-2">
+          <span class="text-slate-500 dark:text-slate-400">Kunlik maqsad</span>
+          <span class="text-[#10B981]">80% bajarildi</span>
+        </div>
+        <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+          <div class="h-full w-4/5 bg-[#10B981] rounded-full"></div>
+        </div>
+        <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">Bugun yana 1 ta dars bajaring!</p>
+      </div>
+    </aside>
+
+    <div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 h-16 bg-white/85 dark:bg-[#0F172A]/85 backdrop-blur border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleMobileMenu(true)" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Menyu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <span class="lg:hidden font-bold text-base">UzIELTS Pro</span>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 text-xs font-semibold border border-amber-200/70 dark:border-amber-800/60">
+            <i data-lucide="flame" class="w-3.5 h-3.5 text-amber-500"></i>
+            <span>7 kun</span>
+          </div>
+          <div class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 dark:bg-blue-950/50 text-[#2563EB] dark:text-blue-300 text-xs font-semibold border border-blue-200/70 dark:border-blue-800/60">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span>1 450 XP</span>
+          </div>
+          <button onclick="toggleTheme()" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700" aria-label="Mavzu">
+            <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <main id="app-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto"></main>
+    </div>
+  </div>
+
+  <div id="mobile-drawer" class="hidden fixed inset-0 z-50 lg:hidden flex">
+    <div class="fixed inset-0 bg-slate-950/60" onclick="toggleMobileMenu(false)"></div>
+    <div class="relative w-72 max-w-[80vw] bg-white dark:bg-[#0F172A] h-full p-4 flex flex-col shadow-xl">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+        <span class="font-bold text-lg">UzIELTS Pro</span>
+        <button onclick="toggleMobileMenu(false)" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <nav id="mobile-nav" class="mt-4 space-y-1.5"></nav>
+    </div>
+  </div>
+
+  <div id="placement-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+    <div id="placement-modal-body" class="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-5"></div>
+  </div>
+
+  <script>
+    const COURSE_TIERS = [
+      { id: "ge-a1-a2", category: "General English", level: "A1 – A2", titleUz: "Boshlang‘ich va Elementar Ingliz Tili", descriptionUz: "Kundalik muloqot, asosiy grammatika va 1 200 ta eng faol so‘zlarni o‘zbekcha tushuntirish bilan o‘rganing.", lessonsCount: 24, durationUz: "8 hafta", progress: 100, lessonId: "urban-future" },
+      { id: "ge-b1-c1", category: "General English", level: "B1 – C1", titleUz: "O‘rta va Yuqori Daraja (Intermediate – Advanced)", descriptionUz: "Akademik va biznes ingliz tili, murakkab zamonlar, frazal fe’llar va ravon nutq ko‘nikmalari.", lessonsCount: 36, durationUz: "12 hafta", progress: 64, lessonId: "urban-future" },
+      { id: "ielts-55-65", category: "IELTS Preparation", level: "Band 5.5 – 6.5", titleUz: "IELTS Foundation & Core Strategies", descriptionUz: "IELTS formati bilan tanishuv, Reading va Listening tuzoqlaridan qochish hamda Writing Task 1/2 asoslari.", lessonsCount: 28, durationUz: "8 hafta", progress: 45, lessonId: "urban-future" },
+      { id: "ielts-70-85", category: "IELTS Preparation", level: "Band 7.0 – 8.0+", titleUz: "IELTS Mastery: Yuqori Ball Strategiyalari", descriptionUz: "Band 8.0+ insho strukturasi, murakkab True/False/Not Given savollari va Speaking Part 3 analitik javoblar.", lessonsCount: 30, durationUz: "10 hafta", progress: 20, lessonId: "technology-work" }
+    ];
+
+    const PLACEMENT_QUESTIONS = [
+      { id: "pq1", question: "Choose the correct sentence:", options: ["She don't like drinking coffee in the morning.", "She doesn't like drinking coffee in the morning.", "She isn't like drinking coffee in the morning.", "She not likes drinking coffee in the morning."], correctIndex: 1 },
+      { id: "pq2", question: "By the time we arrived at the station, the train ______.", options: ["already left", "has already left", "had already left", "was already leave"], correctIndex: 2 },
+      { id: "pq3", question: "Which word best fits: 'Governments should ______ renewable energy to reduce emissions.'", options: ["subsidize", "hesitate", "abolish", "neglect"], correctIndex: 0 },
+      { id: "pq4", question: "Not only ______ the exam, but she also received a full scholarship.", options: ["she passed", "did she pass", "passed she", "was she pass"], correctIndex: 1 }
+    ];
+
+    const LESSONS = {
+      "urban-future": {
+        id: "urban-future",
+        titleUz: "1-dars: Barqaror Shaharlar va Urbanizatsiya (IELTS Band 7.5+)",
+        moduleUz: "IELTS Academic • 3-modul",
+        durationUz: "45 daqiqa",
+        videoSummaryUz: "Ushbu darsda IELTS imtihonida tez-tez tushadigan 'Urbanization & Environment' mavzusi bo‘yicha 4 ta asosiy ko‘nikmani mashq qilasiz. Matndagi istalgan inglizcha so‘z ustiga bosib o‘zbekcha tarjimasini ko‘rishingiz mumkin.",
+        keyRulesUz: [
+          "Reading qismida avval savoldagi kalit so‘zlarni toping, so‘ng matndan sinonimlarini qidiring.",
+          "Writing Task 2 da har bir tana qismi bitta aniq g‘oya va real misolga tayanishi kerak.",
+          "Speaking Part 2 da 1 daqiqa tayyorgarlik paytida faqat kalit so‘zlar yozing."
+        ],
+        listening: {
+          title: "Section 3: University Campus Sustainability Project",
+          audioText: "Hello Dr. Karimova. Have you reviewed our proposal for green rooftops on the university library? Yes, Aziz. The solar panel integration is very promising, especially because it reduces summer cooling costs by nearly thirty percent. However, the maintenance budget needs clearer estimates before Friday's committee meeting.",
+          transcript: [
+            { speaker: "Student (Aziz)", line: "Hello Dr. Karimova. Have you reviewed our proposal for green rooftops on the university library?" },
+            { speaker: "Tutor (Dr. Karimova)", line: "Yes, Aziz. The solar panel integration is very promising, especially because it reduces summer cooling costs by nearly thirty percent." },
+            { speaker: "Tutor (Dr. Karimova)", line: "However, the maintenance budget needs clearer estimates before Friday's committee meeting." }
+          ],
+          questions: [
+            { id: "lq1", prompt: "How much does solar panel integration reduce summer cooling costs?", options: ["By nearly 13%", "By nearly 30%", "By exactly 50%"], correctIndex: 1, explanationUz: "Audio va transkriptda 'nearly thirty percent' (deyarli 30%) deyilgan." },
+            { id: "lq2", prompt: "Which part of the proposal still needs clearer estimates?", options: ["Library location", "Solar panel brand", "Maintenance budget"], correctIndex: 2, explanationUz: "Dr. Karimova 'maintenance budget needs clearer estimates' deb ta'kidladi." }
+          ]
+        },
+        reading: {
+          title: "The Rise of Vertical Forests in Modern Cities",
+          paragraphs: [
+            "As global urbanization accelerates, metropolitan areas face severe challenges regarding air pollution and rising temperatures. Architects have increasingly turned to vertical forests—residential towers covered with thousands of trees and shrubs—to mitigate the urban heat island effect.",
+            "Unlike conventional glass skyscrapers that absorb and radiate heat, vegetated facades provide natural shade and absorb carbon dioxide. Furthermore, studies indicate that residents living near greenery experience lower stress levels and improved productivity.",
+            "Nevertheless, critics argue that vertical forests require substantial structural reinforcement and specialized irrigation systems, making them expensive to construct for low-income housing."
+          ],
+          dictionary: {
+            urbanization: "urbanizatsiya (shaharlarning kengayishi)",
+            accelerates: "tezlashmoqda",
+            metropolitan: "yirik shahar / megapolis",
+            severe: "jiddiy, og‘ir",
+            mitigate: "yumshatmoq, kamaytirmoq",
+            conventional: "an’anaviy, odatiy",
+            absorb: "yutmoq, shimib olmoq",
+            productivity: "samaradorlik, unumdorlik",
+            substantial: "katta, salmoqli",
+            irrigation: "sug‘orish tizimi",
+            reinforcement: "mustahkamlash"
+          },
+          questions: [
+            { id: "rq1", prompt: "Vertical forests help reduce the urban heat island effect.", options: ["TRUE", "FALSE", "NOT GIVEN"], correctIndex: 0, explanationUz: "1-xatboshida 'to mitigate the urban heat island effect' deb aniq yozilgan." },
+            { id: "rq2", prompt: "Conventional glass skyscrapers are cheaper to maintain than parks.", options: ["TRUE", "FALSE", "NOT GIVEN"], correctIndex: 2, explanationUz: "Matnda oddiy binolar va bog‘larni saqlash narxi taqqoslanmagan (NOT GIVEN)." },
+            { id: "rq3", prompt: "What is a major criticism of vertical forests?", options: ["They decrease worker productivity", "They increase carbon dioxide", "They have high construction costs for low-income housing"], correctIndex: 2, explanationUz: "3-xatboshida konstruksiya va sug‘orish tizimi qimmatligi aytilgan." }
+          ]
+        },
+        writing: {
+          taskType: "IELTS Writing Task 2 (Opinion Essay)",
+          prompt: "In many cities, green spaces are being replaced by new apartment buildings and roads. To what extent do you agree or disagree that governments should protect urban parks at all costs?",
+          minWords: 150,
+          tipsUz: [
+            "Kirish: Savolni paraphrase qiling va aniq pozitsiyangizni bildiring.",
+            "Bog‘lovchi so‘zlar: However, Furthermore, Consequently kabi akademik iboralardan foydalaning.",
+            "Xulosa: Yangi g‘oya qo‘shmasdan, asosiy fikringizni umumlashtiring."
+          ],
+          sampleBand8: "Rapid urban expansion has placed immense pressure on city planners to prioritize housing and transport infrastructure over natural parks. While residential development is undeniably essential for growing populations, I firmly believe that municipal authorities must safeguard urban green spaces due to their irreplaceable ecological and psychological benefits..."
+        },
+        speaking: {
+          part: "IELTS Speaking Part 2 (Cue Card)",
+          cueCardTitle: "Describe a park or green space in your city that you enjoy visiting.",
+          bullets: ["Where this place is located", "What people usually do there", "How often you visit it", "And explain why this green space is important for your city"],
+          sampleBand8: "One of my favorite green spaces is the Botanical Garden in Tashkent. It is situated slightly away from the bustling city center, which makes it a genuine sanctuary for anyone looking to escape traffic noise. Whenever I have a free Sunday morning, I go there for a brisk walk...",
+          analysisUz: "Band 8.0 kaliti: 'bustling city center', 'genuine sanctuary', 'brisk walk' kabi tabiiy kollokatsiyalar ishlatilgan."
+        }
+      },
+      "technology-work": {
+        id: "technology-work",
+        titleUz: "2-dars: Sun’iy Intellekt va Mehnat Bozori (Band 8.0 Strategiyasi)",
+        moduleUz: "IELTS Academic • 4-modul",
+        durationUz: "50 daqiqa",
+        videoSummaryUz: "Zamonaviy texnologiyalar va sun’iy intellektning kasblarga ta’siri mavzusida C1 darajadagi lug‘at va Band 8.0 darajasidagi akademik argumentlar tuzishni o‘rganamiz.",
+        keyRulesUz: [
+          "Akademik inshoda 'very good' o‘rniga 'highly advantageous' yoki 'beneficial' ishlating.",
+          "Listening paytida chalg‘ituvchi javoblarni (distractors) o‘z vaqtida payqang."
+        ],
+        listening: {
+          title: "Section 4: Automation in Modern Workplaces",
+          audioText: "Good morning everyone. Today we will examine how artificial intelligence reshapes administrative roles. Contrary to popular belief, automation rarely eliminates an entire occupation overnight; instead, it transforms repetitive tasks while increasing demand for creative problem-solving.",
+          transcript: [
+            { speaker: "Lecturer", line: "Good morning everyone. Today we will examine how artificial intelligence reshapes administrative roles." },
+            { speaker: "Lecturer", line: "Contrary to popular belief, automation rarely eliminates an entire occupation overnight; instead, it transforms repetitive tasks while increasing demand for creative problem-solving." }
+          ],
+          questions: [
+            { id: "tlq1", prompt: "According to the lecturer, what does automation mainly transform?", options: ["Creative problem-solving", "Repetitive tasks", "Executive salaries"], correctIndex: 1, explanationUz: "Ma'ruzachi 'it transforms repetitive tasks' dedi." }
+          ]
+        },
+        reading: {
+          title: "Remote Work and Digital Collaboration",
+          paragraphs: [
+            "The widespread adoption of cloud computing has enabled organizations to operate seamlessly across time zones. Employees report greater autonomy and reduced commuting stress.",
+            "However, prolonged remote work can erode spontaneous mentorship among junior staff, prompting hybrid models to emerge as the preferred compromise."
+          ],
+          dictionary: {
+            adoption: "joriy etish, qabul qilish",
+            seamlessly: "uzluksiz, muammosiz",
+            autonomy: "mustaqillik, erkinlik",
+            commuting: "ishga qatnash",
+            prolonged: "uzoq muddatli",
+            erode: "yemirmoq, kamaytirmoq",
+            spontaneous: "tabiiy, o‘z-o‘zidan bo‘ladigan"
+          },
+          questions: [
+            { id: "trq1", prompt: "Hybrid models emerged partly because remote work may reduce spontaneous mentorship.", options: ["TRUE", "FALSE", "NOT GIVEN"], correctIndex: 0, explanationUz: "2-xatboshida 'erode spontaneous mentorship... prompting hybrid models to emerge' deb yozilgan." }
+          ]
+        },
+        writing: {
+          taskType: "IELTS Writing Task 2 (Discussion Essay)",
+          prompt: "Some people believe remote working benefits both companies and employees, while others think working in an office is more effective. Discuss both views and give your own opinion.",
+          minWords: 150,
+          tipsUz: [
+            "Ikkala qarashni ham xolis tahlil qiling.",
+            "O‘z shaxsiy fikringizni aniq bayon qiling."
+          ],
+          sampleBand8: "The shift toward flexible work arrangements has sparked considerable debate regarding workplace productivity. While telecommuting offers undeniable advantages in work-life balance, I contend that a hybrid approach maximizes both innovation and employee well-being..."
+        },
+        speaking: {
+          part: "IELTS Speaking Part 2",
+          cueCardTitle: "Describe a piece of technology you find useful in your studies.",
+          bullets: ["What the technology is", "When you started using it", "How it helps your productivity", "And explain why you would recommend it to others"],
+          sampleBand8: "A piece of technology I rely on daily is digital flashcard software based on spaced repetition. I started using it roughly a year ago when preparing for my IELTS exam...",
+          analysisUz: "Aniq misol va sabab-oqibat bog‘liqligi javobni ravon qiladi."
+        }
+      }
+    };
+
+    const VOCAB_DECK = [
+      { id: "v1", word: "Mitigate", phonetic: "/ˈmɪt.ɪ.ɡeɪt/", partOfSpeech: "verb", uzbek: "Yumshatmoq, kamaytirmoq", exampleEn: "Planting trees helps mitigate the effects of air pollution.", exampleUz: "Daraxt ekish havo ifloslanishi oqibatlarini kamaytirishga yordam beradi.", topic: "Environment" },
+      { id: "v2", word: "Substantial", phonetic: "/səbˈstæn.ʃəl/", partOfSpeech: "adjective", uzbek: "Salmoqli, katta, muhim", exampleEn: "There has been a substantial increase in renewable energy use.", exampleUz: "Qayta tiklanuvchi energiyadan foydalanishda salmoqli o‘sish kuzatildi.", topic: "Academic" },
+      { id: "v3", word: "Inevitable", phonetic: "/ɪnˈev.ɪ.tə.bəl/", partOfSpeech: "adjective", uzbek: "Muqarrar, qochib bo‘lmaydigan", exampleEn: "Technological change in education is inevitable.", exampleUz: "Ta’limda texnologik o‘zgarishlar bo‘lishi muqarrar.", topic: "Technology" },
+      { id: "v4", word: "Subsidize", phonetic: "/ˈsʌb.sɪ.daɪz/", partOfSpeech: "verb", uzbek: "Moliyaviy yordam (subsidiya) bermoq", exampleEn: "The government decided to subsidize public transport.", exampleUz: "Hukumat jamoat transportini subsidiyalashga qaror qildi.", topic: "Economy" },
+      { id: "v5", word: "Plausible", phonetic: "/ˈplɔː.zə.bəl/", partOfSpeech: "adjective", uzbek: "Ishonarli, mantiqiy", exampleEn: "She gave a plausible explanation for the delay.", exampleUz: "U kechikish uchun ishonarli tushuntirish berdi.", topic: "Academic" },
+      { id: "v6", word: "Exacerbate", phonetic: "/ɪɡˈzæs.ə.beɪt/", partOfSpeech: "verb", uzbek: "Yanada og‘irlashtirmoq, keskinlashtirmoq", exampleEn: "Heavy traffic can exacerbate stress among commuters.", exampleUz: "Tirbandlik yo‘lovchilar orasidagi stressni yanada kuchaytirishi mumkin.", topic: "Urbanization" }
+    ];
+
+    const MOCK_TEST_QUESTIONS = [
+      { id: "ml1", section: "listening", prompt: "Listening Q1: What is the main purpose of the library orientation?", options: ["To issue student ID cards", "To explain digital archive access", "To collect overdue book fines"], correctIndex: 1 },
+      { id: "ml2", section: "listening", prompt: "Listening Q2: When does the language lab close on Saturdays?", options: ["At 4:00 PM", "At 6:00 PM", "At 8:00 PM"], correctIndex: 0 },
+      { id: "ml3", section: "listening", prompt: "Listening Q3: Which facility requires advance booking?", options: ["Silent reading zone", "Group study pods", "Printing kiosk"], correctIndex: 1 },
+      { id: "mr1", section: "reading", prompt: "Reading Q1: According to the passage, early electric vehicles were mostly used in cities.", options: ["TRUE", "FALSE", "NOT GIVEN"], correctIndex: 0 },
+      { id: "mr2", section: "reading", prompt: "Reading Q2: Battery recycling has completely eliminated lithium mining.", options: ["TRUE", "FALSE", "NOT GIVEN"], correctIndex: 1 },
+      { id: "mr3", section: "reading", prompt: "Reading Q3: What factor most accelerated EV adoption after 2020?", options: ["Lower battery production costs", "Banning all bicycles", "Eliminating highway speed limits"], correctIndex: 0 }
+    ];
+
+    const MOCK_PASSAGE = [
+      "Over the past decade, electric mobility has evolved from a niche experiment into a mainstream transportation shift. Historically, early electric carriages appeared in major cities in the late nineteenth century, prized for their quiet operation before cheaper petrol engines dominated the market.",
+      "After 2020, falling lithium-ion battery production costs and expanded fast-charging networks accelerated adoption worldwide. Although battery recycling programs are growing rapidly, mineral extraction remains necessary to meet rising global manufacturing demand."
+    ];
+
+    const MOCK_LISTENING_AUDIO = "Welcome to the university library orientation. Today I will explain how to access our digital academic archives from home. Please note that while the main hall stays open until 8 PM on weekdays, the language lab closes at 4 PM on Saturdays. Finally, remember that group study pods require advance booking via the student portal.";
+
+    const LEADERBOARD = [
+      { name: "Dilnoza R.", xp: 2480, streak: 19, band: "7.5" },
+      { name: "Sardorbek M.", xp: 2150, streak: 14, band: "7.0" },
+      { name: "Siz (Jasurbek)", xp: 1450, streak: 7, band: "6.5", isSelf: true },
+      { name: "Madina T.", xp: 1320, streak: 5, band: "6.0" }
+    ];
+
+    const NAV_ITEMS = [
+      { id: "home", label: "Bosh sahifa", icon: "graduation-cap" },
+      { id: "dashboard", label: "Kabinetim", icon: "layout-dashboard" },
+      { id: "lesson", label: "Interaktiv dars", icon: "book-open" },
+      { id: "vocabulary", label: "Lug‘at (Flashcards)", icon: "layers" },
+      { id: "mock", label: "IELTS Mock Test", icon: "timer" }
+    ];
+
+    function loadStorage(key, fallback) {
+      try {
+        const val = localStorage.getItem(key);
+        return val ? JSON.parse(val) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function saveStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {}
+    }
+
+    const state = {
+      page: "home",
+      theme: loadStorage("uzielts-preview-theme", "light"),
+      masteredVocab: loadStorage("uzielts-preview-vocab", ["v1", "v2"]),
+      placementAnswers: {},
+      placementSubmitted: false,
+      lessonId: "urban-future",
+      skillTab: "listening",
+      isPlayingAudio: false,
+      showTranscript: true,
+      listeningAnswers: {},
+      readingAnswers: {},
+      selectedWord: null,
+      essay: "",
+      showWritingFeedback: false,
+      isRecording: false,
+      audioUrl: null,
+      micError: null,
+      showSpeakingSample: false,
+      vocabIndex: 0,
+      vocabFlipped: false,
+      mockStarted: false,
+      mockFinished: false,
+      mockSeconds: 20 * 60,
+      mockSection: "listening",
+      mockAnswers: {},
+      mockWriting: ""
+    };
+
+    let mockTimerId = null;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", state.theme === "dark");
+      const icon = document.getElementById("theme-icon");
+      if (icon) {
+        icon.setAttribute("data-lucide", state.theme === "dark" ? "sun" : "moon");
+        icon.className = state.theme === "dark" ? "w-4 h-4 text-amber-400" : "w-4 h-4 text-slate-600";
+      }
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      saveStorage("uzielts-preview-theme", state.theme);
+      applyTheme();
+    }
+
+    function toggleMobileMenu(open) {
+      document.getElementById("mobile-drawer").classList.toggle("hidden", !open);
+    }
+
+    function navigate(page, lessonId) {
+      state.page = page;
+      if (lessonId) {
+        state.lessonId = lessonId;
+        state.listeningAnswers = {};
+        state.readingAnswers = {};
+        state.selectedWord = null;
+        state.showWritingFeedback = false;
+      }
+      toggleMobileMenu(false);
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderNav() {
+      const html = NAV_ITEMS.map((item) => {
+        const active = state.page === item.id;
+        return `<button onclick="navigate('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${active ? "bg-[#2563EB] text-white shadow-sm" : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/70"}">
+          <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+          <span>${item.label}</span>
+        </button>`;
+      }).join("");
+      document.getElementById("desktop-nav").innerHTML = html;
+      document.getElementById("mobile-nav").innerHTML = html;
+    }
+
+    function openPlacementModal() {
+      state.placementAnswers = {};
+      state.placementSubmitted = false;
+      document.getElementById("placement-modal").classList.remove("hidden");
+      renderPlacementModal();
+    }
+
+    function closePlacementModal() {
+      document.getElementById("placement-modal").classList.add("hidden");
+    }
+
+    function selectPlacementAnswer(qId, optIdx) {
+      state.placementAnswers[qId] = optIdx;
+      renderPlacementModal();
+    }
+
+    function submitPlacement() {
+      state.placementSubmitted = true;
+      renderPlacementModal();
+    }
+
+    function renderPlacementModal() {
+      const body = document.getElementById("placement-modal-body");
+      const score = PLACEMENT_QUESTIONS.reduce((acc, q) => acc + (state.placementAnswers[q.id] === q.correctIndex ? 1 : 0), 0);
+      let rec = { level: "C1 Advanced", ielts: "Band 7.5 – 8.5", course: "IELTS Mastery 7.0–8.0+" };
+      if (score <= 1) rec = { level: "A2 Elementary", ielts: "Band 4.5 – 5.0", course: "General English A1–A2" };
+      else if (score === 2) rec = { level: "B1 Intermediate", ielts: "Band 5.5 – 6.0", course: "IELTS Foundation 5.5–6.5" };
+      else if (score === 3) rec = { level: "B2 Upper-Intermediate", ielts: "Band 6.5 – 7.0", course: "IELTS Mastery 7.0+" };
+
+      body.innerHTML = `
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-xl font-bold">Darajani aniqlash testi</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">4 ta tezkor savolga javob bering</p>
+          </div>
+          <button onclick="closePlacementModal()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+        ${!state.placementSubmitted ? `
+          <div class="space-y-5">
+            ${PLACEMENT_QUESTIONS.map((q, idx) => `
+              <div class="space-y-2.5">
+                <p class="text-sm font-semibold">${idx + 1}. ${q.question}</p>
+                <div class="grid gap-2">
+                  ${q.options.map((opt, optIdx) => {
+                    const selected = state.placementAnswers[q.id] === optIdx;
+                    return `<button onclick="selectPlacementAnswer('${q.id}', ${optIdx})" class="text-left px-3.5 py-2.5 rounded-xl text-sm border transition-colors ${selected ? "border-[#2563EB] bg-blue-50 dark:bg-blue-950/50 text-[#2563EB] dark:text-blue-300 font-medium" : "border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"}">${opt}</button>`;
+                  }).join("")}
+                </div>
+              </div>
+            `).join("")}
+            <button onclick="submitPlacement()" class="w-full py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm">Natijani ko‘rish</button>
+          </div>
+        ` : `
+          <div class="space-y-4 text-center py-4">
+            <div class="inline-flex h-14 w-14 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-[#10B981] items-center justify-center mx-auto">
+              <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+            </div>
+            <h4 class="text-2xl font-bold">Sizning darajangiz: ${rec.level}</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300">To‘g‘ri javoblar: <strong>${score} / ${PLACEMENT_QUESTIONS.length}</strong> • Taxminiy IELTS: <strong>${rec.ielts}</strong></p>
+            <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-sm">
+              Tavsiya etilgan dastur: <strong>${rec.course}</strong>
+            </div>
+            <div class="flex gap-3 pt-2">
+              <button onclick="closePlacementModal(); navigate('lesson', 'urban-future')" class="flex-1 py-3 rounded-xl bg-[#2563EB] text-white font-semibold text-sm">1-darsni boshlash</button>
+              <button onclick="closePlacementModal()" class="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium">Yopish</button>
+            </div>
+          </div>
+        `}
+      `;
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderHome() {
+      return `
+        <div class="space-y-12 pb-12">
+          <section class="relative overflow-hidden rounded-3xl bg-[#0F172A] text-white p-7 sm:p-12 shadow-xl">
+            <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#2563EB]/30 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-16 w-64 h-64 rounded-full bg-[#10B981]/20 blur-3xl pointer-events-none"></div>
+            <div class="relative max-w-3xl space-y-6">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-blue-200">
+                <i data-lucide="award" class="w-4 h-4 text-[#10B981]"></i>
+                <span>O‘zbekistonlik o‘quvchilar uchun maxsus Cambridge &amp; IELTS metodikasi</span>
+              </div>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">Ingliz tili va IELTS’ni o‘zbek tilida samarali o‘rganing</h1>
+              <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                Barcha grammatik qoidalar, test strategiyalari va xatolar tahlili tushunarli o‘zbek tilida. Kompyuterlashtirilgan IELTS Mock testlar, lug‘at kartochkalari va 4 ta asosiy ko‘nikma bir platformada.
+              </p>
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <button onclick="openPlacementModal()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-lg shadow-blue-600/25">
+                  <i data-lucide="compass" class="w-4 h-4"></i> Darajangizni aniqlang
+                </button>
+                <button onclick="navigate('dashboard')" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-sm sm:text-base">
+                  Kabinetga o‘tish <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            ${[
+              { icon: "headphones", title: "Listening", desc: "Audio + transkript va savollar" },
+              { icon: "book-open-check", title: "Reading", desc: "IELTS formatida ikki oynali matn" },
+              { icon: "pen-tool", title: "Writing", desc: "So‘z sanagich va AI tahlil" },
+              { icon: "mic", title: "Speaking", desc: "Ovoz yozish va Band 8.0 namuna" }
+            ].map((item) => `
+              <div class="p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] flex items-center justify-center mb-3">
+                  <i data-lucide="${item.icon}" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-bold text-base">${item.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">${item.desc}</p>
+              </div>
+            `).join("")}
+          </section>
+
+          <section class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h2 class="text-2xl font-bold tracking-tight">Kurs bosqichlari</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400">General English (A1–C1) va IELTS Preparation (Band 5.5–8.0+) dasturlari</p>
+              </div>
+              <button onclick="navigate('lesson', 'urban-future')" class="text-sm font-semibold text-[#2563EB] hover:underline inline-flex items-center gap-1">
+                Bepul darsni ko‘rish <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="grid md:grid-cols-2 gap-5">
+              ${COURSE_TIERS.map((tier) => `
+                <div class="rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between shadow-sm hover:border-[#2563EB]/50 transition-colors">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                      <span class="px-3 py-1 rounded-full text-xs font-semibold ${tier.category === "IELTS Preparation" ? "bg-emerald-50 dark:bg-emerald-950/60 text-[#10B981]" : "bg-blue-50 dark:bg-blue-950/60 text-[#2563EB]"}">${tier.category}</span>
+                      <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${tier.level}</span>
+                    </div>
+                    <h3 class="text-lg font-bold">${tier.titleUz}</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">${tier.descriptionUz}</p>
+                  </div>
+                  <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    <span class="text-xs text-slate-500 dark:text-slate-400">${tier.lessonsCount} ta dars • ${tier.durationUz}</span>
+                    <button onclick="navigate('lesson', '${tier.lessonId}')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#2563EB] hover:text-blue-700">
+                      Boshlash <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderDashboard() {
+      return `
+        <div class="space-y-8 pb-10">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#2563EB]">O‘quvchi kabineti</span>
+              <h1 class="text-2xl sm:text-3xl font-bold mt-1">Xush kelibsiz, Jasurbek!</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">IELTS Band 7.5 maqsadi sari 68% yo‘lni bosib o‘tdingiz.</p>
+            </div>
+            <button onclick="navigate('lesson', 'urban-future')" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm shrink-0">
+              Darsni davom ettirish <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+                <span>Kunlik seriya (Streak)</span><i data-lucide="flame" class="w-4 h-4 text-amber-500"></i>
+              </div>
+              <p class="text-2xl font-extrabold mt-2">7 kun</p>
+              <p class="text-xs text-[#10B981] mt-1">Rekord: 14 kun</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+                <span>Yodlangan so‘zlar</span><i data-lucide="layers" class="w-4 h-4 text-[#2563EB]"></i>
+              </div>
+              <p class="text-2xl font-extrabold mt-2">${state.masteredVocab.length} / ${VOCAB_DECK.length}</p>
+              <button onclick="navigate('vocabulary')" class="text-xs text-[#2563EB] hover:underline mt-1">Takrorlashga o‘tish →</button>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+                <span>Joriy IELTS daraja</span><i data-lucide="check-circle-2" class="w-4 h-4 text-[#10B981]"></i>
+              </div>
+              <p class="text-2xl font-extrabold mt-2">Band 6.5</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Maqsad: Band 7.5</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+              <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-medium">
+                <span>Keyingi Mock Test</span><i data-lucide="calendar" class="w-4 h-4 text-purple-500"></i>
+              </div>
+              <p class="text-lg font-bold mt-2">Shanba, 10:00</p>
+              <button onclick="navigate('mock')" class="text-xs text-[#2563EB] hover:underline mt-1">Hoziroq topshirish →</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-6">
+            <div class="lg:col-span-2 space-y-4">
+              <h2 class="text-lg font-bold">Mening kurslarim</h2>
+              <div class="space-y-3">
+                ${COURSE_TIERS.map((course) => `
+                  <div class="p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                      <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${course.level}</span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400">${course.category}</span>
+                      </div>
+                      <h3 class="font-bold text-base">${course.titleUz}</h3>
+                      <div class="flex items-center gap-3 pt-1">
+                        <div class="flex-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                          <div class="h-full rounded-full bg-[#10B981]" style="width:${course.progress}%"></div>
+                        </div>
+                        <span class="text-xs font-semibold w-10 text-right">${course.progress}%</span>
+                      </div>
+                    </div>
+                    <button onclick="navigate('lesson', '${course.lessonId}')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold shrink-0">
+                      <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Darsga kirish
+                    </button>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="space-y-5">
+              <div class="p-5 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-bold text-base flex items-center gap-2"><i data-lucide="trophy" class="w-4 h-4 text-amber-500"></i> Haftalik reyting</h2>
+                  <span class="text-xs text-slate-500">Top o‘quvchilar</span>
+                </div>
+                <div class="space-y-2.5">
+                  ${LEADERBOARD.map((user, idx) => `
+                    <div class="flex items-center justify-between p-3 rounded-xl text-sm ${user.isSelf ? "bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 font-semibold" : "bg-slate-50 dark:bg-slate-800/60"}">
+                      <div class="flex items-center gap-2.5">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 dark:bg-slate-700 text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                        <div>
+                          <p class="leading-none">${user.name}</p>
+                          <span class="text-[11px] text-slate-500 dark:text-slate-400">${user.streak} kun • Band ${user.band}</span>
+                        </div>
+                      </div>
+                      <span class="text-xs font-bold text-[#2563EB]">${user.xp} XP</span>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleLessonAudio() {
+      if (!("speechSynthesis" in window)) return;
+      if (state.isPlayingAudio) {
+        window.speechSynthesis.cancel();
+        state.isPlayingAudio = false;
+        render();
+        return;
+      }
+      const lesson = LESSONS[state.lessonId];
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(lesson.listening.audioText);
+      u.lang = "en-US";
+      u.rate = 0.95;
+      u.onend = () => { state.isPlayingAudio = false; render(); };
+      state.isPlayingAudio = true;
+      window.speechSynthesis.speak(u);
+      render();
+    }
+
+    function handleReadingWord(word) {
+      const cleaned = word.toLowerCase().replace(/[^a-z]/g, "");
+      if (!cleaned) return;
+      const lesson = LESSONS[state.lessonId];
+      const meaning = lesson.reading.dictionary[cleaned];
+      state.selectedWord = {
+        word: cleaned,
+        meaning: meaning || "Ushbu so‘z lug‘atda tez orada qo‘shiladi (kontekst orqali tarjima qiling)."
+      };
+      render();
+    }
+
+    function updateWritingEssay(val) {
+      state.essay = val;
+      const lesson = LESSONS[state.lessonId];
+      const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+      const counter = document.getElementById("writing-word-counter");
+      if (counter) {
+        counter.textContent = `So‘zlar soni: ${words} / ${lesson.writing.minWords} min`;
+        counter.className = `text-xs font-bold ${words >= lesson.writing.minWords ? "text-[#10B981]" : "text-slate-500"}`;
+      }
+    }
+
+    async function startSpeakingRec() {
+      state.micError = null;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        state.micError = "Brauzeringiz mikrofon yozuvini qo‘llab-quvvatlamaydi.";
+        render();
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        recordedChunks = [];
+        mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) recordedChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(recordedChunks, { type: "audio/webm" });
+          state.audioUrl = URL.createObjectURL(blob);
+          stream.getTracks().forEach((t) => t.stop());
+          state.isRecording = false;
+          render();
+        };
+        mediaRecorder.start();
+        state.isRecording = true;
+        render();
+      } catch {
+        state.micError = "Mikrofonga ruxsat berilmadi. Brauzer sozlamalaridan ruxsat bering.";
+        render();
+      }
+    }
+
+    function stopSpeakingRec() {
+      if (mediaRecorder && state.isRecording) {
+        mediaRecorder.stop();
+      }
+    }
+
+    function renderLesson() {
+      const lesson = LESSONS[state.lessonId];
+      const wordCount = state.essay.trim() ? state.essay.trim().split(/\s+/).length : 0;
+      const lower = state.essay.toLowerCase();
+      const connectors = ["however", "furthermore", "consequently", "moreover", "therefore", "although", "while"].filter((c) => lower.includes(c));
+      const paragraphs = state.essay.split(/\n+/).filter((p) => p.trim().length > 20).length;
+      let estBand = "5.5";
+      if (wordCount >= lesson.writing.minWords && connectors.length >= 2 && paragraphs >= 2) estBand = "7.5";
+      else if (wordCount >= 80 && connectors.length >= 1) estBand = "6.5";
+
+      const tabs = [
+        { id: "listening", label: "Listening", icon: "headphones" },
+        { id: "reading", label: "Reading", icon: "book-open" },
+        { id: "writing", label: "Writing", icon: "pen-tool" },
+        { id: "speaking", label: "Speaking", icon: "mic" }
+      ];
+
+      let tabBody = "";
+      if (state.skillTab === "listening") {
+        tabBody = `
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-bold text-base">${lesson.listening.title}</h3>
+                <button onclick="toggleLessonAudio()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-semibold">
+                  <i data-lucide="${state.isPlayingAudio ? "pause" : "volume-2"}" class="w-4 h-4"></i>
+                  ${state.isPlayingAudio ? "To‘xtatish" : "Audioni tinglash"}
+                </button>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-500">Audio transkripti</span>
+                <button onclick="state.showTranscript = !state.showTranscript; render()" class="text-xs font-semibold text-[#2563EB]">
+                  ${state.showTranscript ? "Yashirish" : "Ko‘rsatish"}
+                </button>
+              </div>
+              ${state.showTranscript ? `
+                <div class="space-y-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 text-sm">
+                  ${lesson.listening.transcript.map((t) => `<p class="leading-relaxed"><strong class="text-[#2563EB]">${t.speaker}: </strong>${t.line}</p>`).join("")}
+                </div>
+              ` : ""}
+            </div>
+            <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-5">
+              <h3 class="font-bold text-base">Tinglab tushunish savollari</h3>
+              ${lesson.listening.questions.map((q, idx) => {
+                const chosen = state.listeningAnswers[q.id];
+                const answered = chosen !== undefined;
+                return `
+                  <div class="space-y-2.5">
+                    <p class="text-sm font-semibold">${idx + 1}. ${q.prompt}</p>
+                    <div class="grid gap-2">
+                      ${q.options.map((opt, optIdx) => {
+                        let style = "border-slate-200 dark:border-slate-700";
+                        if (answered && optIdx === q.correctIndex) style = "border-[#10B981] bg-emerald-50 dark:bg-emerald-950/40 text-[#10B981] font-semibold";
+                        else if (answered && chosen === optIdx) style = "border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-600";
+                        return `<button onclick="state.listeningAnswers['${q.id}']=${optIdx}; render()" class="text-left px-3.5 py-2.5 rounded-xl border text-sm ${style}">${opt}</button>`;
+                      }).join("")}
+                    </div>
+                    ${answered ? `<p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg">Izoh: ${q.explanationUz}</p>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      } else if (state.skillTab === "reading") {
+        tabBody = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 text-xs sm:text-sm">
+              <div class="flex items-center gap-2 text-[#2563EB] dark:text-blue-300 font-medium">
+                <i data-lucide="info" class="w-4 h-4 shrink-0"></i>
+                <span>Tezkor tarjimon: Matndagi tagiga chizilgan inglizcha so‘zlarga bosing!</span>
+              </div>
+              ${state.selectedWord ? `<div class="px-3 py-1 rounded-lg bg-white dark:bg-[#0F172A] border border-blue-200 dark:border-blue-700 font-semibold"><span class="text-[#2563EB]">${state.selectedWord.word}</span> — ${state.selectedWord.meaning}</div>` : ""}
+            </div>
+            <div class="grid lg:grid-cols-2 gap-6">
+              <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4 max-h-[520px] overflow-y-auto">
+                <h3 class="text-lg font-bold">${lesson.reading.title}</h3>
+                ${lesson.reading.paragraphs.map((para) => `
+                  <p class="text-sm leading-7 text-slate-700 dark:text-slate-300">
+                    ${para.split(" ").map((token) => {
+                      const clean = token.toLowerCase().replace(/[^a-z]/g, "");
+                      const hasDict = Boolean(lesson.reading.dictionary[clean]);
+                      return `<button onclick="handleReadingWord('${clean}')" class="${hasDict ? "underline decoration-dotted decoration-[#2563EB] underline-offset-4 hover:bg-blue-100 dark:hover:bg-blue-900/50 rounded px-0.5 font-medium" : "hover:bg-slate-100 dark:hover:bg-slate-800 rounded"}">${token}</button>`;
+                    }).join(" ")}
+                  </p>
+                `).join("")}
+              </div>
+              <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-5 max-h-[520px] overflow-y-auto">
+                <h3 class="font-bold text-base">Reading savollari</h3>
+                ${lesson.reading.questions.map((q, idx) => {
+                  const chosen = state.readingAnswers[q.id];
+                  const answered = chosen !== undefined;
+                  return `
+                    <div class="space-y-2.5">
+                      <p class="text-sm font-semibold">${idx + 1}. ${q.prompt}</p>
+                      <div class="grid gap-2">
+                        ${q.options.map((opt, optIdx) => {
+                          let style = "border-slate-200 dark:border-slate-700";
+                          if (answered && optIdx === q.correctIndex) style = "border-[#10B981] bg-emerald-50 dark:bg-emerald-950/40 text-[#10B981] font-semibold";
+                          else if (answered && chosen === optIdx) style = "border-rose-500 bg-rose-50 dark:bg-rose-950/40 text-rose-600";
+                          return `<button onclick="state.readingAnswers['${q.id}']=${optIdx}; render()" class="text-left px-3.5 py-2 rounded-xl border text-sm ${style}">${opt}</button>`;
+                        }).join("")}
+                      </div>
+                      ${answered ? `<p class="text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 p-2.5 rounded-lg">Izoh: ${q.explanationUz}</p>` : ""}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.skillTab === "writing") {
+        tabBody = `
+          <div class="grid lg:grid-cols-5 gap-6">
+            <div class="lg:col-span-3 p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/50 text-[#2563EB]">${lesson.writing.taskType}</span>
+                <span id="writing-word-counter" class="text-xs font-bold ${wordCount >= lesson.writing.minWords ? "text-[#10B981]" : "text-slate-500"}">So‘zlar soni: ${wordCount} / ${lesson.writing.minWords} min</span>
+              </div>
+              <p class="text-sm font-semibold leading-relaxed bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl">${lesson.writing.prompt}</p>
+              <textarea oninput="updateWritingEssay(this.value)" rows="9" placeholder="Inshongizni ingliz tilida shu yerga yozing..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]">${state.essay}</textarea>
+              <button onclick="state.showWritingFeedback = true; render()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Tezkor AI tahlil olish
+              </button>
+              ${state.showWritingFeedback ? `
+                <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800 space-y-2 text-sm">
+                  <p class="font-bold text-[#10B981]">Taxminiy natija: Band ${estBand}</p>
+                  <p class="text-xs text-slate-700 dark:text-slate-300">• So‘z hajmi: <strong>${wordCount}</strong> ta so‘z.</p>
+                  <p class="text-xs text-slate-700 dark:text-slate-300">• Abzaslar soni: <strong>${paragraphs}</strong> ta.</p>
+                  <p class="text-xs text-slate-700 dark:text-slate-300">• Akademik bog‘lovchilar: ${connectors.length ? connectors.join(", ") : "Hali topilmadi (However, Furthermore kabilarni qo‘shing)."}</p>
+                </div>
+              ` : ""}
+            </div>
+            <div class="lg:col-span-2 p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4">
+              <h3 class="font-bold text-base">Yozish bo‘yicha tavsiyalar</h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                ${lesson.writing.tipsUz.map((t) => `<li class="flex items-start gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#10B981] shrink-0 mt-0.5"></i><span>${t}</span></li>`).join("")}
+              </ul>
+              <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+                <h4 class="font-bold text-sm">Band 8.0 Namuna (Kirish qismi)</h4>
+                <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-400 italic">${lesson.writing.sampleBand8}</p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        tabBody = `
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-300">${lesson.speaking.part}</span>
+              <h3 class="text-lg font-bold">${lesson.speaking.cueCardTitle}</h3>
+              <ul class="list-disc pl-5 space-y-1.5 text-sm text-slate-600 dark:text-slate-300">
+                ${lesson.speaking.bullets.map((b) => `<li>${b}</li>`).join("")}
+              </ul>
+              <div class="pt-3 flex flex-wrap items-center gap-3">
+                ${!state.isRecording ? `
+                  <button onclick="startSpeakingRec()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-semibold">
+                    <i data-lucide="mic" class="w-4 h-4"></i> Ovozni yozishni boshlash
+                  </button>
+                ` : `
+                  <button onclick="stopSpeakingRec()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 text-white text-sm font-semibold animate-pulse">
+                    <i data-lucide="square" class="w-4 h-4"></i> Yozishni to‘xtatish
+                  </button>
+                `}
+              </div>
+              ${state.micError ? `<p class="text-xs text-rose-600 dark:text-rose-400">${state.micError}</p>` : ""}
+              ${state.audioUrl ? `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 space-y-2"><p class="text-xs font-semibold">Sizning javobingiz:</p><audio controls src="${state.audioUrl}" class="w-full"></audio></div>` : ""}
+            </div>
+            <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-base">Band 8.0 Namuna Javob</h3>
+                <button onclick="state.showSpeakingSample = !state.showSpeakingSample; render()" class="text-xs font-semibold text-[#2563EB]">${state.showSpeakingSample ? "Yopish" : "Ko‘rish"}</button>
+              </div>
+              ${state.showSpeakingSample ? `
+                <div class="space-y-3">
+                  <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl">${lesson.speaking.sampleBand8}</p>
+                  <p class="text-xs text-[#10B981] font-medium">${lesson.speaking.analysisUz}</p>
+                </div>
+              ` : `<p class="text-sm text-slate-500 dark:text-slate-400">Avval o‘zingiz 1–2 daqiqa gapirib ko‘ring, so‘ngra Band 8.0 namuna javob bilan taqqoslang.</p>`}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-6 pb-12">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="text-xs font-semibold text-[#2563EB]">${lesson.moduleUz}</span>
+              <h1 class="text-xl sm:text-2xl font-bold mt-1">${lesson.titleUz}</h1>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="navigate('lesson', 'urban-future')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${lesson.id === "urban-future" ? "bg-[#2563EB] text-white border-[#2563EB]" : "border-slate-200 dark:border-slate-700"}">1-dars</button>
+              <button onclick="navigate('lesson', 'technology-work')" class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${lesson.id === "technology-work" ? "bg-[#2563EB] text-white border-[#2563EB]" : "border-slate-200 dark:border-slate-700"}">2-dars</button>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#0F172A] text-white p-6 grid lg:grid-cols-5 gap-6 items-center">
+            <div class="lg:col-span-2 aspect-video rounded-xl bg-gradient-to-br from-blue-600/40 to-emerald-500/30 border border-white/15 flex flex-col items-center justify-center p-4 text-center">
+              <div class="w-12 h-12 rounded-full bg-white/15 flex items-center justify-center mb-2"><i data-lucide="play" class="w-6 h-6 text-white ml-0.5"></i></div>
+              <p class="text-sm font-semibold">Video tushuntirish (O‘zbek tilida)</p>
+              <span class="text-xs text-slate-300 mt-1">${lesson.durationUz}</span>
+            </div>
+            <div class="lg:col-span-3 space-y-3">
+              <h2 class="font-bold text-lg">Dars mazmuni va asosiy qoidalar</h2>
+              <p class="text-sm text-slate-300 leading-relaxed">${lesson.videoSummaryUz}</p>
+              <ul class="space-y-1.5 pt-1">
+                ${lesson.keyRulesUz.map((r) => `<li class="flex items-start gap-2 text-xs sm:text-sm text-slate-200"><i data-lucide="check-circle-2" class="w-4 h-4 text-[#10B981] shrink-0 mt-0.5"></i><span>${r}</span></li>`).join("")}
+              </ul>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+            ${tabs.map((t) => `
+              <button onclick="state.skillTab='${t.id}'; render()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${state.skillTab === t.id ? "bg-[#2563EB] text-white shadow-sm" : "bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800"}">
+                <i data-lucide="${t.icon}" class="w-4 h-4"></i> ${t.label}
+              </button>
+            `).join("")}
+          </div>
+          ${tabBody}
+        </div>
+      `;
+    }
+
+    function speakVocab(word) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(word);
+      u.lang = "en-GB";
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    function markVocab(mastered) {
+      const card = VOCAB_DECK[state.vocabIndex];
+      if (mastered && !state.masteredVocab.includes(card.id)) state.masteredVocab.push(card.id);
+      if (!mastered) state.masteredVocab = state.masteredVocab.filter((id) => id !== card.id);
+      saveStorage("uzielts-preview-vocab", state.masteredVocab);
+      state.vocabFlipped = false;
+      state.vocabIndex = (state.vocabIndex + 1) % VOCAB_DECK.length;
+      render();
+    }
+
+    function renderVocabulary() {
+      const card = VOCAB_DECK[state.vocabIndex];
+      const isMastered = state.masteredVocab.includes(card.id);
+      return `
+        <div class="max-w-2xl mx-auto space-y-6 pb-12">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h1 class="text-2xl font-bold">Akademik Lug‘at (Flashcards)</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Kartochkani bosib tarjimasini oching va talaffuzini tinglang</p>
+            </div>
+            <div class="px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-[#10B981] text-xs font-bold border border-emerald-200 dark:border-emerald-800">
+              Yodlandi: ${state.masteredVocab.length} / ${VOCAB_DECK.length}
+            </div>
+          </div>
+
+          <div class="h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full bg-[#2563EB] transition-all" style="width:${((state.vocabIndex + 1) / VOCAB_DECK.length) * 100}%"></div>
+          </div>
+
+          <div onclick="state.vocabFlipped = !state.vocabFlipped; render()" class="cursor-pointer select-none rounded-3xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 p-8 sm:p-10 min-h-[300px] flex flex-col justify-between shadow-md hover:border-[#2563EB]/60">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${card.topic} • ${card.partOfSpeech}</span>
+              <div class="flex items-center gap-2">
+                ${isMastered ? `<span class="inline-flex items-center gap-1 text-xs font-bold text-[#10B981]"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Yodlangan</span>` : ""}
+                <button onclick="event.stopPropagation(); speakVocab('${card.word}')" class="p-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-[#2563EB] hover:bg-blue-100">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+            ${!state.vocabFlipped ? `
+              <div class="text-center space-y-2 my-6">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">${card.word}</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400">${card.phonetic}</p>
+                <p class="text-xs text-[#2563EB] pt-4 inline-flex items-center gap-1"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Tarjimasini ko‘rish uchun bosing</p>
+              </div>
+            ` : `
+              <div class="text-center space-y-4 my-4">
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#10B981]">${card.uzbek}</h2>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 text-sm space-y-1.5">
+                  <p class="font-medium">${card.exampleEn}</p>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">${card.exampleUz}</p>
+                </div>
+              </div>
+            `}
+            <div class="text-center text-xs text-slate-400">Kartochka ${state.vocabIndex + 1} / ${VOCAB_DECK.length}</div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="state.vocabFlipped=false; state.vocabIndex=(state.vocabIndex - 1 + VOCAB_DECK.length) % VOCAB_DECK.length; render()" class="inline-flex items-center gap-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i> Oldingi
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="markVocab(false)" class="px-4 py-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-sm font-semibold">Qayta takrorlash</button>
+              <button onclick="markVocab(true)" class="px-4 py-2.5 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white text-sm font-semibold">Yodladim</button>
+            </div>
+            <button onclick="state.vocabFlipped=false; state.vocabIndex=(state.vocabIndex + 1) % VOCAB_DECK.length; render()" class="inline-flex items-center gap-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium">
+              Keyingi <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startMockTest() {
+      state.mockStarted = true;
+      state.mockFinished = false;
+      state.mockSeconds = 20 * 60;
+      if (mockTimerId) clearInterval(mockTimerId);
+      mockTimerId = setInterval(() => {
+        if (!state.mockStarted || state.mockFinished) return;
+        state.mockSeconds -= 1;
+        const el = document.getElementById("mock-timer-val");
+        if (el) el.textContent = formatTime(state.mockSeconds);
+        if (state.mockSeconds <= 0) {
+          finishMockTest();
+        }
+      }, 1000);
+      render();
+    }
+
+    function finishMockTest() {
+      state.mockFinished = true;
+      if (mockTimerId) clearInterval(mockTimerId);
+      render();
+    }
+
+    function resetMockTest() {
+      if (mockTimerId) clearInterval(mockTimerId);
+      state.mockStarted = false;
+      state.mockFinished = false;
+      state.mockSeconds = 20 * 60;
+      state.mockSection = "listening";
+      state.mockAnswers = {};
+      state.mockWriting = "";
+      render();
+    }
+
+    function playMockAudio() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(MOCK_LISTENING_AUDIO);
+      u.lang = "en-US";
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    function updateMockWriting(val) {
+      state.mockWriting = val;
+      const wWords = val.trim() ? val.trim().split(/\s+/).length : 0;
+      const el = document.getElementById("mock-word-counter");
+      if (el) el.textContent = `So‘zlar: ${wWords}`;
+    }
+
+    function renderMockTest() {
+      if (!state.mockStarted) {
+        return `
+          <div class="max-w-2xl mx-auto p-8 rounded-3xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 text-center space-y-5 shadow-sm">
+            <div class="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] flex items-center justify-center mx-auto"><i data-lucide="clock" class="w-7 h-7"></i></div>
+            <h1 class="text-2xl font-bold">IELTS Tezkor Mock Test Simulyatori</h1>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Ushbu mini-simulyator kompyuterlashtirilgan IELTS imtihoni muhitini modellashtiradi: Listening, Reading va Writing bo‘limlari uchun 20 daqiqa vaqt ajratiladi.</p>
+            <button onclick="startMockTest()" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm">
+              <i data-lucide="play" class="w-4 h-4"></i> Imtihonni boshlash
+            </button>
+          </div>
+        `;
+      }
+
+      const lQs = MOCK_TEST_QUESTIONS.filter((q) => q.section === "listening");
+      const rQs = MOCK_TEST_QUESTIONS.filter((q) => q.section === "reading");
+      const lScore = lQs.reduce((a, q) => a + (state.mockAnswers[q.id] === q.correctIndex ? 1 : 0), 0);
+      const rScore = rQs.reduce((a, q) => a + (state.mockAnswers[q.id] === q.correctIndex ? 1 : 0), 0);
+      const wWords = state.mockWriting.trim() ? state.mockWriting.trim().split(/\s+/).length : 0;
+      const toBand = (c, t) => (c / t >= 0.9 ? 8.0 : c / t >= 0.65 ? 7.0 : c / t >= 0.33 ? 6.0 : 5.0);
+      const lBand = toBand(lScore, lQs.length);
+      const rBand = toBand(rScore, rQs.length);
+      const wBand = wWords >= 120 ? 7.0 : wWords >= 60 ? 6.0 : 5.0;
+      const overall = Math.round(((lBand + rBand + wBand) / 3) * 2) / 2;
+
+      if (state.mockFinished) {
+        return `
+          <div class="max-w-2xl mx-auto p-8 rounded-3xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-6 shadow-sm">
+            <div class="text-center space-y-2">
+              <div class="w-14 h-14 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-[#10B981] flex items-center justify-center mx-auto"><i data-lucide="award" class="w-8 h-8"></i></div>
+              <h1 class="text-2xl font-bold">Mock Test Yakunlandi!</h1>
+              <p class="text-sm text-slate-500 dark:text-slate-400">Taxminiy umumiy natijangiz (Overall Band Score)</p>
+              <p class="text-5xl font-extrabold text-[#2563EB] pt-2">${overall.toFixed(1)}</p>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 text-center"><p class="text-xs text-slate-500">Listening</p><p class="text-xl font-bold mt-1">Band ${lBand.toFixed(1)}</p><p class="text-xs text-slate-500 mt-1">${lScore}/${lQs.length} to‘g‘ri</p></div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 text-center"><p class="text-xs text-slate-500">Reading</p><p class="text-xl font-bold mt-1">Band ${rBand.toFixed(1)}</p><p class="text-xs text-slate-500 mt-1">${rScore}/${rQs.length} to‘g‘ri</p></div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 text-center"><p class="text-xs text-slate-500">Writing</p><p class="text-xl font-bold mt-1">Band ${wBand.toFixed(1)}</p><p class="text-xs text-slate-500 mt-1">${wWords} ta so‘z</p></div>
+            </div>
+            <button onclick="resetMockTest()" class="w-full inline-flex items-center justify-center gap-2 py-3 rounded-xl bg-[#2563EB] text-white font-semibold text-sm"><i data-lucide="rotate-ccw" class="w-4 h-4"></i> Qaytadan topshirish</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="space-y-6 pb-12">
+          <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800">
+            <div class="flex gap-2">
+              ${["listening", "reading", "writing"].map((sec) => `<button onclick="state.mockSection='${sec}'; render()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold capitalize ${state.mockSection === sec ? "bg-[#2563EB] text-white" : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"}">${sec}</button>`).join("")}
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-300 font-mono text-sm font-bold">
+                <i data-lucide="clock" class="w-4 h-4"></i> <span id="mock-timer-val">${formatTime(state.mockSeconds)}</span>
+              </div>
+              <button onclick="finishMockTest()" class="px-4 py-2 rounded-xl bg-[#10B981] hover:bg-emerald-600 text-white text-xs sm:text-sm font-semibold">Testni yakunlash</button>
+            </div>
+          </div>
+
+          ${state.mockSection === "listening" ? `
+            <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-5">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold text-lg">Listening Bo‘limi</h2>
+                <button onclick="playMockAudio()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-semibold"><i data-lucide="volume-2" class="w-4 h-4"></i> Audioni qo‘yish</button>
+              </div>
+              ${lQs.map((q) => `
+                <div class="space-y-2">
+                  <p class="text-sm font-semibold">${q.prompt}</p>
+                  <div class="grid gap-2">
+                    ${q.options.map((opt, idx) => `<button onclick="state.mockAnswers['${q.id}']=${idx}; render()" class="text-left px-3.5 py-2.5 rounded-xl border text-sm ${state.mockAnswers[q.id] === idx ? "border-[#2563EB] bg-blue-50 dark:bg-blue-950/40 text-[#2563EB] font-medium" : "border-slate-200 dark:border-slate-700"}">${opt}</button>`).join("")}
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : state.mockSection === "reading" ? `
+            <div class="grid lg:grid-cols-2 gap-6">
+              <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4">
+                <h2 class="font-bold text-lg">The Evolution of Electric Mobility</h2>
+                ${MOCK_PASSAGE.map((p) => `<p class="text-sm leading-7 text-slate-700 dark:text-slate-300">${p}</p>`).join("")}
+              </div>
+              <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-5">
+                <h2 class="font-bold text-lg">Reading Savollari</h2>
+                ${rQs.map((q) => `
+                  <div class="space-y-2">
+                    <p class="text-sm font-semibold">${q.prompt}</p>
+                    <div class="grid gap-2">
+                      ${q.options.map((opt, idx) => `<button onclick="state.mockAnswers['${q.id}']=${idx}; render()" class="text-left px-3.5 py-2.5 rounded-xl border text-sm ${state.mockAnswers[q.id] === idx ? "border-[#2563EB] bg-blue-50 dark:bg-blue-950/40 text-[#2563EB] font-medium" : "border-slate-200 dark:border-slate-700"}">${opt}</button>`).join("")}
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : `
+            <div class="p-6 rounded-2xl bg-white dark:bg-[#0F172A] border border-slate-200 dark:border-slate-800 space-y-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-bold text-lg">Writing Task 2</h2>
+                <span id="mock-word-counter" class="text-xs font-semibold text-slate-500">So‘zlar: ${wWords}</span>
+              </div>
+              <p class="text-sm bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl font-medium">Some people prefer studying online, while others believe traditional classrooms are irreplaceable. Discuss both views and give your opinion.</p>
+              <textarea oninput="updateMockWriting(this.value)" rows="10" placeholder="Javobingizni ingliz tilida yozing..." class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#2563EB]">${state.mockWriting}</textarea>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function render() {
+      renderNav();
+      const root = document.getElementById("app-content");
+      if (state.page === "home") root.innerHTML = renderHome();
+      else if (state.page === "dashboard") root.innerHTML = renderDashboard();
+      else if (state.page === "lesson") root.innerHTML = renderLesson();
+      else if (state.page === "vocabulary") root.innerHTML = renderVocabulary();
+      else if (state.page === "mock") root.innerHTML = renderMockTest();
+      applyTheme();
+    }
+
+    render();
+  </script>
+</body>
+</html>
